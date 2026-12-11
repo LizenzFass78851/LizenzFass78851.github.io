@@ -1,9 +1,20 @@
-<html>
+<!doctype html>
+<html lang="de">
   <head>
-    <meta
-      http-equiv="refresh"
-      content="0; url=https://github.com/LizenzFass78851"
-    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+    <title>LizenzFass78851</title>
   </head>
-  <body></body>
+  <body>
+    <noscript>
+      <p><a href="de/">Deutsch</a></p>
+      <p><a href="en/">English</a></p>
+    </noscript>
+    <script>
+      const language = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+      window.location.replace(language === "de" || language.startsWith("de-") ? "de/" : "en/");
+    </script>
+  </body>
 </html>
