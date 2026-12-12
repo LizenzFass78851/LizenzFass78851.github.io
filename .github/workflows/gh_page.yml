@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - ".github/workflows/gh_page.yml"
-      - "zensical.toml"
+      - "zensical.*"
       - "docs/**"
   workflow_dispatch:
 
