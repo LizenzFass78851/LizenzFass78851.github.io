@@ -7,7 +7,7 @@ Zensical-based GitHub profile website with live repository data.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install zensical
+pip install -r zensical.txt
 zensical serve
 ```
 
@@ -18,7 +18,11 @@ zensical build --clean
 ```
 
 The generated site is written to `site/`. Pushes to `main` are deployed to GitHub Pages
-through `.github/workflows/github_zensical.yml`.
+through `.github/workflows/gh_page.yml`.
+
+The GitHub Actions build uses the Python installation provided by `ubuntu-slim` and caches
+Pip packages with `actions/cache` based on `zensical.txt`. The workflow can also be started
+manually with `workflow_dispatch`.
 
 > [!WARNING]
 > This website loads its content live through public GitHub APIs. During API outages,
@@ -27,8 +31,8 @@ through `.github/workflows/github_zensical.yml`.
 
 ## Pages
 
-- **German:** [`de/`](./de/)
-- **English:** [`en/`](./en/)
+- **German:** [`docs/de/`](./docs/de/)
+- **English:** [`docs/en/`](./docs/en/)
 - **Repository overview:** Repositories, language filters, search, and grid/list views
 - **Repository details:** License, languages, topics, branches, releases, contributors, stars, forks, and issues
 - **Language distribution:** Active public repositories grouped by primary language
@@ -53,7 +57,9 @@ through `.github/workflows/github_zensical.yml`.
 - `docs/statistics.js` loads language distribution and GitHub Actions
 - `docs/de/` contains the German pages
 - `docs/en/` contains the English pages
-- `.github/workflows/docs.yml` builds and deploys the site to GitHub Pages
+- `zensical.txt` pins the Zensical package version
+- `.github/workflows/gh_page.yml` builds and deploys the site to GitHub Pages
+- `.github/workflows/automerge.yml` enables Rebase-Auto-Merge for Dependabot pull requests
 
 ## Data sources
 
