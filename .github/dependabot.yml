@@ -4,13 +4,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: saturday
-      time: "09:00"
-    groups:
-      github_action-dependencies:
-        patterns:
-          - "*"
+      interval: "daily"
     cooldown:
       default-days: 0
 
