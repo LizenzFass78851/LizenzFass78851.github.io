@@ -23,11 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      - name: Cache Pip packages
+        uses: actions/cache@v5
         with:
-          cache: "pip"
-          cache-dependency-path: "zensical.txt"
+          path: ~/.cache/pip
+          key: ${{ github.workflow }}-pip-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('zensical.txt') }}
+          restore-keys: ${{ github.workflow }}-pip-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Install Zensical
         run: pip install -r "./zensical.txt"
