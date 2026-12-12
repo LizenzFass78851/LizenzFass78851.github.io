@@ -1,0 +1,55 @@
+[project]
+site_url = "https://lizenzfass78851.github.io/"
+site_name = "LizenzFass78851"
+site_description = "Open-source projects and development resources"
+site_author = "LizenzFass78851"
+repo_url = "https://github.com/LizenzFass78851/LizenzFass78851.github.io"
+repo_name = "LizenzFass78851/LizenzFass78851.github.io"
+copyright = "LizenzFass78851"
+docs_dir = "docs"
+site_dir = "site"
+use_directory_urls = false
+
+nav = [
+  { "Deutsch" = "de/index.md" },
+  { "English" = "en/index.md" },
+]
+
+extra_css = ["styles.css"]
+extra_javascript = ["app.js", "detail.js", "statistics.js"]
+
+[project.theme]
+variant = "classic"
+language = "de"
+features = [
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}

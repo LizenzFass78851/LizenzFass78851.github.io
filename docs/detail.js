@@ -1,5 +1,9 @@
+(function () {
 const USER = "LizenzFass78851";
-const lang = document.body.dataset.lang || "de";
+document.body.dataset.lang = document.body.dataset.lang ||
+  (window.location.pathname.includes("/en/") ? "en" : "de");
+const lang = document.body.dataset.lang ||
+  (window.location.pathname.includes("/en/") ? "en" : "de");
 const t = lang === "de"
   ? { error: "GitHub-Daten konnten nicht geladen werden.", loading: "Lade Repository…",
       stars: "Stars", forks: "Forks", issues: "Issues", watchers: "Watcher",
@@ -24,7 +28,12 @@ async function fetchJson(url) {
   return response.json();
 }
 
-initRepository();
+const initializeDetail = () => {
+  if (document.getElementById("detailContent")) initRepository();
+};
+
+initializeDetail();
+if (typeof document$ !== "undefined") document$.subscribe(initializeDetail);
 
 async function initRepository() {
   const params = new URLSearchParams(window.location.search);
@@ -92,3 +101,15 @@ async function initRepository() {
     content.innerHTML = `<div class="error">${t.error}<br>${escapeHtml(error.message)}</div>`;
   }
 }
+
+
+document.querySelectorAll("[data-scroll]").forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.getElementById(link.dataset.scroll);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+})();

@@ -1,5 +1,9 @@
+(function () {
 const USER = "LizenzFass78851";
-const lang = document.body.dataset.lang || "de";
+document.body.dataset.lang = document.body.dataset.lang ||
+  (window.location.pathname.includes("/en/") ? "en" : "de");
+const lang = document.body.dataset.lang ||
+  (window.location.pathname.includes("/en/") ? "en" : "de");
 const state = { repos: [], language: "all", search: "" };
 const t = {
   de: {
@@ -93,6 +97,8 @@ function populateLanguageFilter(repos) {
 }
 
 async function init() {
+  const repoGrid = document.getElementById("repoGrid");
+  if (!repoGrid) return;
   try {
     const [profileResponse, repos] = await Promise.all([
       fetch(`https://api.github.com/users/${USER}`),
@@ -129,23 +135,44 @@ async function init() {
   }
 }
 
-document.getElementById("search").addEventListener("input", event => {
+const searchInput = document.getElementById("search");
+const languageFilter = document.getElementById("languageFilter");
+const gridView = document.getElementById("gridView");
+const listView = document.getElementById("listView");
+if (searchInput) searchInput.addEventListener("input", event => {
   state.search = event.target.value;
   renderRepos();
 });
-document.getElementById("languageFilter").addEventListener("change", event => {
+if (languageFilter) languageFilter.addEventListener("change", event => {
   state.language = event.target.value;
   renderRepos();
 });
-document.getElementById("gridView").addEventListener("click", () => {
+if (gridView) gridView.addEventListener("click", () => {
   document.getElementById("repoGrid").classList.remove("list");
-  document.getElementById("gridView").classList.add("active");
-  document.getElementById("listView").classList.remove("active");
+  gridView.classList.add("active");
+  listView?.classList.remove("active");
 });
-document.getElementById("listView").addEventListener("click", () => {
+if (listView) listView.addEventListener("click", () => {
   document.getElementById("repoGrid").classList.add("list");
-  document.getElementById("listView").classList.add("active");
-  document.getElementById("gridView").classList.remove("active");
+  listView.classList.add("active");
+  gridView?.classList.remove("active");
 });
 
-init();
+const initializeApp = () => {
+  if (document.getElementById("repoGrid")) init();
+};
+
+initializeApp();
+if (typeof document$ !== "undefined") document$.subscribe(initializeApp);
+
+
+document.querySelectorAll("[data-scroll]").forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.getElementById(link.dataset.scroll);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+})();

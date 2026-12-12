@@ -1,6 +1,24 @@
 # LizenzFass78851.github.io
 
-Static GitHub profile website with live repository data.
+Zensical-based GitHub profile website with live repository data.
+
+## Development
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install zensical
+zensical serve
+```
+
+Build the deployable static site with:
+
+```bash
+zensical build --clean
+```
+
+The generated site is written to `site/`. Pushes to `main` are deployed to GitHub Pages
+through `.github/workflows/github_zensical.yml`.
 
 > [!WARNING]
 > This website loads its content live through public GitHub APIs. During API outages,
@@ -28,13 +46,14 @@ Static GitHub profile website with live repository data.
 
 ## File structure
 
-- `index.html` detects the browser language and redirects to German or English
-- `styles.css` contains the shared responsive styling
-- `app.js` loads and filters the repository overview
-- `detail.js` loads repository detail pages
-- `statistics.js` loads language distribution and GitHub Actions
-- `de/` contains the German version
-- `en/` contains the English version
+- `zensical.toml` contains the Zensical project configuration
+- `docs/styles.css` contains the shared responsive styling
+- `docs/app.js` loads and filters the repository overview
+- `docs/detail.js` loads repository detail pages
+- `docs/statistics.js` loads language distribution and GitHub Actions
+- `docs/de/` contains the German pages
+- `docs/en/` contains the English pages
+- `.github/workflows/docs.yml` builds and deploys the site to GitHub Pages
 
 ## Data sources
 

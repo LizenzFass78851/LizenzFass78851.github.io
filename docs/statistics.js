@@ -1,5 +1,9 @@
+(function () {
 const USER = "LizenzFass78851";
-const lang = document.body.dataset.lang || "de";
+document.body.dataset.lang = document.body.dataset.lang ||
+  (window.location.pathname.includes("/en/") ? "en" : "de");
+const lang = document.body.dataset.lang ||
+  (window.location.pathname.includes("/en/") ? "en" : "de");
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]
 );
@@ -45,8 +49,15 @@ async function initLanguages() {
   }
 }
 
-if (document.body.dataset.page === "languages") initLanguages();
-if (document.body.dataset.page === "actions") initActions();
+const isLanguagesPage = document.getElementById("languageDistribution");
+const isActionsPage = document.getElementById("actionsGrid");
+const initializeStatistics = () => {
+  if (document.getElementById("languageDistribution")) initLanguages();
+  if (document.getElementById("actionsGrid")) initActions();
+};
+
+initializeStatistics();
+if (typeof document$ !== "undefined") document$.subscribe(initializeStatistics);
 
 async function initActions() {
   const target = document.getElementById("actionsGrid");
@@ -82,3 +93,15 @@ async function initActions() {
     target.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`;
   }
 }
+
+
+document.querySelectorAll("[data-scroll]").forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.getElementById(link.dataset.scroll);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+});
+})();

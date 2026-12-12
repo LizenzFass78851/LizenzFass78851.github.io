@@ -298,3 +298,59 @@
         .repo-grid.list .repo-actions { border: 0; border-top: 1px solid var(--line); padding: 13px 0 0; flex-direction: row; }
         .footer-inner { gap: 12px; flex-direction: column; }
       }
+
+/* Zensical chrome is hidden so the existing profile layout remains the page layout. */
+.md-header,
+.md-tabs,
+.md-sidebar,
+.md-footer,
+.md-footer-meta,
+.md-source,
+.md-header__source {
+  display: none !important;
+}
+.md-main__inner,
+.md-content__inner,
+.md-grid,
+.md-typeset {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.md-main,
+.md-main__inner,
+.md-content,
+.md-content__inner,
+.md-typeset {
+  padding: 0;
+}
+.md-typeset h1:first-child {
+  display: none;
+}
+body {
+  padding-top: 0;
+  background:
+    radial-gradient(circle at 82% 4%, rgba(52, 117, 184, 0.15), transparent 27rem),
+    radial-gradient(circle at 8% 40%, rgba(69, 202, 175, 0.06), transparent 24rem),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+html,
+body,
+.md-container,
+.md-main,
+.md-main__inner,
+.md-content,
+.md-content__inner {
+  background-color: var(--bg);
+  min-height: 100%;
+}
+
+.md-container {
+  background:
+    radial-gradient(circle at 82% 4%, rgba(52, 117, 184, 0.15), transparent 27rem),
+    radial-gradient(circle at 8% 40%, rgba(69, 202, 175, 0.06), transparent 24rem),
+    var(--bg);
+  background-attachment: fixed;
+}

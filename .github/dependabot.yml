@@ -1,0 +1,30 @@
+version: 2
+updates:
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: saturday
+      time: "09:00"
+    groups:
+      github_action-dependencies:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 0
+    labels:
+      - dependencies
+      - automerge
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    cooldown:
+      include:
+        - "zensical"
+      default-days: 0
+    labels:
+      - dependencies
+      - automerge
