@@ -23,6 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          cache: "pip"
+          cache-dependency-path: "zensical.txt"
+
       - name: Install Zensical
         run: pip install -r "./zensical.txt"
 
