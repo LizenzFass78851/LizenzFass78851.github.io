@@ -30,6 +30,7 @@ Static GitHub profile website with live repository data.
 
 - `index.html` detects the browser language and redirects to German or English
 - `index.html`, `languages.html`, `actions.html`, and `repository.html` are shared page templates
+- `tools.html` provides pull request analysis, changed-file views, patch links, diffs, and downloads
 - `assets/css/` contains the shared responsive styling
 - `assets/js/` contains the shared page scripts
 - `assets/images/` contains the favicons
