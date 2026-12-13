@@ -29,12 +29,11 @@ Static GitHub profile website with live repository data.
 ## File structure
 
 - `index.html` detects the browser language and redirects to German or English
-- `styles.css` contains the shared responsive styling
-- `app.js` loads and filters the repository overview
-- `detail.js` loads repository detail pages
-- `statistics.js` loads language distribution and GitHub Actions
-- `de/` contains the German version
-- `en/` contains the English version
+- `index.html`, `languages.html`, `actions.html`, and `repository.html` are shared page templates
+- `assets/css/` contains the shared responsive styling
+- `assets/js/` contains the shared page scripts
+- `assets/images/` contains the favicons
+- `assets/locales/` contains the German and English translations
 
 ## Data sources
 

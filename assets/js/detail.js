@@ -1,18 +1,6 @@
 const USER = "LizenzFass78851";
-const lang = document.body.dataset.lang || "de";
-const t = lang === "de"
-  ? { error: "GitHub-Daten konnten nicht geladen werden.", loading: "Lade Repository…",
-      stars: "Stars", forks: "Forks", issues: "Issues", watchers: "Watcher",
-      branches: "Branches", releases: "Releases", contributors: "Contributors",
-      languages: "Sprachen", topics: "Themen", overview: "Übersicht",
-      license: "Lizenz", created: "Erstellt", updated: "Aktualisiert",
-      noData: "Keine Daten", openGitHub: "Auf GitHub öffnen", noTopics: "Keine Themen hinterlegt" }
-  : { error: "GitHub data could not be loaded.", loading: "Loading repository…",
-      stars: "Stars", forks: "Forks", issues: "Issues", watchers: "Watchers",
-      branches: "Branches", releases: "Releases", contributors: "Contributors",
-      languages: "Languages", topics: "Topics", overview: "Overview",
-      license: "License", created: "Created", updated: "Updated",
-      noData: "No data", openGitHub: "Open on GitHub", noTopics: "No topics provided" };
+let lang;
+let t;
 
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]
@@ -24,7 +12,16 @@ async function fetchJson(url) {
   return response.json();
 }
 
-initRepository();
+async function boot() {
+  await window.i18n.init();
+  lang = window.i18n.lang;
+  t = new Proxy({}, {
+    get(_target, key) {
+      return window.i18n.t(`detail.${String(key)}`);
+    }
+  });
+  initRepository();
+}
 
 async function initRepository() {
   const params = new URLSearchParams(window.location.search);
@@ -92,3 +89,5 @@ async function initRepository() {
     content.innerHTML = `<div class="error">${t.error}<br>${escapeHtml(error.message)}</div>`;
   }
 }
+
+boot();

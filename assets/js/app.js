@@ -1,22 +1,7 @@
 const USER = "LizenzFass78851";
-const lang = document.body.dataset.lang || "de";
 const state = { repos: [], language: "all", search: "" };
-const t = {
-  de: {
-    followers: "Follower", gists: "Gists", other: "Andere", all: "Alle Sprachen",
-    of: "von", repos: "Repositories", noDescription: "Keine Beschreibung hinterlegt.",
-    noResults: "Keine Treffer gefunden.", public: "Öffentlich", loading: "Lade Projekte…",
-    error: "GitHub-Daten konnten nicht geladen werden.", updated: "Stand",
-    issues: "Offene Issues"
-  },
-  en: {
-    followers: "Followers", gists: "Gists", other: "Other", all: "All languages",
-    of: "of", repos: "Repositories", noDescription: "No description provided.",
-    noResults: "No results found.", public: "Public", loading: "Loading projects…",
-    error: "GitHub data could not be loaded.", updated: "Updated",
-    issues: "Open issues"
-  }
-}[lang];
+let lang;
+let t;
 
 const languageColors = {
   JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5",
@@ -65,7 +50,7 @@ function renderRepos() {
 
   grid.innerHTML = filtered.map(repo => {
     const language = repo.language || t.other;
-    const detailUrl = `repository.html?repo=${encodeURIComponent(repo.name)}`;
+    const detailUrl = `repository.html?repo=${encodeURIComponent(repo.name)}&lang=${lang}`;
     return `
       <article class="repo-card">
         <div class="repo-title">
@@ -103,7 +88,7 @@ async function init() {
 
     document.getElementById("avatar").src = profile.avatar_url;
     document.getElementById("profileBio").textContent =
-      profile.bio || (lang === "de" ? "Open-Source-Projekte und Entwicklungsressourcen" : "Open-source projects and development resources");
+      profile.bio || t.profileBio;
     document.getElementById("profileMeta").innerHTML =
       (profile.location ? `<span class="pill">⌖ ${escapeHtml(profile.location)}</span>` : "") +
       `<span class="pill">${formatNumber(profile.followers)} ${t.followers}</span>`;
@@ -148,4 +133,15 @@ document.getElementById("listView").addEventListener("click", () => {
   document.getElementById("gridView").classList.remove("active");
 });
 
-init();
+async function boot() {
+  await window.i18n.init();
+  lang = window.i18n.lang;
+  t = new Proxy({}, {
+    get(_target, key) {
+      return window.i18n.t(`app.${String(key)}`);
+    }
+  });
+  init();
+}
+
+boot();

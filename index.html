@@ -1,20 +1,60 @@
 <!doctype html>
-<html lang="de">
+<html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
-    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
-    <title>LizenzFass78851</title>
+    <meta name="theme-color" content="#08111f" />
+    <link rel="icon" href="assets/images/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" href="assets/images/favicon.svg?v=2" type="image/svg+xml" />
+    <title data-i18n="index.title"></title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
-  <body>
-    <noscript>
-      <p><a href="de/">Deutsch</a></p>
-      <p><a href="en/">English</a></p>
-    </noscript>
-    <script>
-      const language = (navigator.language || navigator.userLanguage || "en").toLowerCase();
-      window.location.replace(language === "de" || language.startsWith("de-") ? "de/" : "en/");
-    </script>
+  <body data-page="repositories">
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">&lt;/&gt;</span><span>LizenzFass78851</span></a>
+        <nav class="nav" data-i18n-ariaLabel="navigation">
+          <a href="#repositories" data-i18n="navigation.repositories"></a>
+          <a href="#statistics" data-i18n="navigation.statistics"></a>
+          <a href="languages.html" data-i18n="navigation.languages"></a>
+          <a href="actions.html" data-i18n="navigation.actions"></a>
+          <a href="https://gist.github.com/LizenzFass78851" target="_blank" rel="noreferrer"><span data-i18n="navigation.gists"></span> ↗</a>
+          <div class="language-switch" data-i18n-ariaLabel="language">
+            <a href="?lang=de" data-language="de">DE</a><a href="?lang=en" data-language="en">EN</a>
+          </div>
+          <a class="github-link" href="https://github.com/LizenzFass78851" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero shell" id="statistics">
+        <div class="profile">
+          <img class="avatar" id="avatar" alt="LizenzFass78851" />
+          <div><h1>LizenzFass78851</h1><p id="profileBio" data-i18n="profile.default"></p><div class="profile-meta" id="profileMeta"></div></div>
+          <span class="live-dot" data-i18n-title="live.title"></span>
+        </div>
+        <div class="stats" data-i18n-ariaLabel="overview">
+          <div class="stat"><div class="stat-label" data-i18n="repositories"></div><div class="stat-value" id="repoStat">—</div><div class="stat-detail" data-i18n="public.projects"></div></div>
+          <div class="stat"><div class="stat-label" data-i18n="stars"></div><div class="stat-value" id="starStat">—</div><div class="stat-detail" data-i18n="total"></div></div>
+          <div class="stat"><div class="stat-label" data-i18n="forks"></div><div class="stat-value" id="forkStat">—</div><div class="stat-detail" data-i18n="total"></div></div>
+          <div class="stat"><div class="stat-label" data-i18n="gists"></div><div class="stat-value" id="gistStat">—</div><a class="stat-detail" href="https://gist.github.com/LizenzFass78851" target="_blank" rel="noreferrer"><span data-i18n="view.gists"></span> ↗</a></div>
+        </div>
+      </section>
+      <section class="shell" id="repositories">
+        <div class="toolbar">
+          <label class="search" data-i18n-ariaLabel="search.repositories"><span>⌕</span><input id="search" type="search" data-i18n-placeholder="search.placeholder" /></label>
+          <select id="languageFilter" data-i18n-ariaLabel="filter.languages"><option value="all" data-i18n="all.languages"></option></select>
+          <div class="view-toggle" data-i18n-ariaLabel="view.toggle">
+            <button id="gridView" class="active" type="button" data-i18n-title="grid.view" data-i18n-ariaLabel="grid.view">▦</button>
+            <button id="listView" type="button" data-i18n-title="list.view" data-i18n-ariaLabel="list.view">☷</button>
+          </div>
+        </div>
+        <div class="section-heading"><h2 data-i18n="repositories"></h2><span id="resultCount" data-i18n="loading.projects"></span></div>
+        <div class="repo-grid" id="repoGrid"><div class="loading" data-i18n="loading.repositories"></div></div>
+      </section>
+    </main>
+    <footer><div class="shell footer-inner"><span data-i18n="live.footer"></span><span id="updated" data-i18n="updating"></span></div></footer>
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/app.js"></script>
   </body>
 </html>

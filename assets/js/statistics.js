@@ -1,5 +1,6 @@
 const USER = "LizenzFass78851";
-const lang = document.body.dataset.lang || "de";
+let lang;
+let t;
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[char]
 );
@@ -45,9 +46,6 @@ async function initLanguages() {
   }
 }
 
-if (document.body.dataset.page === "languages") initLanguages();
-if (document.body.dataset.page === "actions") initActions();
-
 async function initActions() {
   const target = document.getElementById("actionsGrid");
   try {
@@ -68,7 +66,7 @@ async function initActions() {
     }));
     const populated = results.filter(item => item.run);
     document.getElementById("actionsCount").textContent =
-      `${populated.length} ${lang === "de" ? "Repositories mit Runs" : "repositories with runs"}`;
+      `${populated.length} ${t("actions.count")}`;
     target.innerHTML = populated.map(({ repo, run }) => {
       const conclusion = run.conclusion || run.status;
       const failed = conclusion === "failure" || conclusion === "cancelled" || conclusion === "timed_out";
@@ -77,8 +75,18 @@ async function initActions() {
         <div class="workflow-title"><a href="${escapeHtml(run.html_url)}" target="_blank" rel="noreferrer">${escapeHtml(repo.name)} ↗</a><span class="workflow-state ${failed ? "failure" : ""}">${escapeHtml(conclusion)}</span></div>
         <div class="workflow-meta">${escapeHtml(run.name || run.display_title || "Workflow")} · ${date}</div>
       </article>`;
-    }).join("") || `<div class="loading">${lang === "de" ? "Keine öffentlichen Workflow-Runs gefunden." : "No public workflow runs found."}</div>`;
+    }).join("") || `<div class="loading">${t("actions.none")}</div>`;
   } catch (error) {
     target.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`;
   }
 }
+
+async function boot() {
+  await window.i18n.init();
+  lang = window.i18n.lang;
+  t = key => window.i18n.t(key);
+  if (document.body.dataset.page === "languages") initLanguages();
+  if (document.body.dataset.page === "actions") initActions();
+}
+
+boot();
