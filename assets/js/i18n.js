@@ -14,7 +14,10 @@ window.i18n = {
       browser.startsWith("de") ? "de" : "en";
     localStorage.setItem("language", this.lang);
 
-    const response = await fetch(`assets/locales/${this.lang}.json`);
+    const localeBase = window.location.pathname.includes("/pages/")
+      ? "../assets/locales"
+      : "assets/locales";
+    const response = await fetch(`${localeBase}/${this.lang}.json`);
     if (!response.ok) throw new Error(`Locale could not be loaded: ${this.lang}`);
     this.locale = await response.json();
     document.documentElement.lang = this.lang;
@@ -33,17 +36,16 @@ window.i18n = {
     });
     document.querySelectorAll("[data-language]").forEach(link => {
       link.classList.toggle("active", link.dataset.language === this.lang);
-      const url = new URL(link.pathname || window.location.pathname, window.location.origin);
       const params = new URLSearchParams(window.location.search);
       params.set("lang", link.dataset.language);
-      url.search = params.toString();
-      link.href = `${url.pathname === window.location.pathname ? "" : url.pathname}${url.search}`;
+      link.href = `?${params.toString()}`;
     });
     document.querySelectorAll('a[href$=".html"]').forEach(link => {
       if (link.hasAttribute("data-language")) return;
       const url = new URL(link.getAttribute("href"), window.location.href);
       url.searchParams.set("lang", this.lang);
-      link.href = `${url.pathname.split("/").pop()}${url.search}`;
+      const original = link.getAttribute("href").split("#")[0].split("?")[0];
+      link.setAttribute("href", `${original}${url.search}`);
     });
   }
 };

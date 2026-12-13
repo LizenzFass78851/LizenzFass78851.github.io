@@ -50,7 +50,7 @@ function renderRepos() {
 
   grid.innerHTML = filtered.map(repo => {
     const language = repo.language || t.other;
-    const detailUrl = `repository.html?repo=${encodeURIComponent(repo.name)}&lang=${lang}`;
+    const detailUrl = `pages/repository.html?repo=${encodeURIComponent(repo.name)}&lang=${lang}`;
     return `
       <article class="repo-card">
         <div class="repo-title">
