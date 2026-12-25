@@ -22,6 +22,7 @@ Static GitHub profile website with live repository data.
 - Fork repositories are displayed
 - Archived repositories are filtered out
 - Live public repository, profile, and gist data
+- GitHub API data loads after explicit consent, stored for 30 minutes and revocable at any time
 - Stars, forks, and open issues
 - Search and language filters
 - GitHub links for repositories, gists, and Actions
@@ -39,7 +40,8 @@ Static GitHub profile website with live repository data.
 ## Data sources
 
 The website uses public GitHub REST API endpoints for user, repository, language,
-branch, release, contributor, and Actions data.
+branch, release, contributor, and Actions data. Automatic API requests start only
+after consent; the choice is stored for 30 minutes and can be revoked at any time.
 
 Unauthenticated requests are subject to GitHub API rate limits. Private data,
 repository traffic, and clone statistics are not available on GitHub Pages without authentication.

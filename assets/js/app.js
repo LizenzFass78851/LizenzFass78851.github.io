@@ -22,7 +22,7 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char =>
 async function fetchAllRepos() {
   const repos = [];
   for (let page = 1; page <= 10; page++) {
-    const response = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}&sort=updated`);
+    const response = await window.githubConsent.fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}&sort=updated`);
     if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
     const batch = await response.json();
     repos.push(...batch);
@@ -80,7 +80,7 @@ function populateLanguageFilter(repos) {
 async function init() {
   try {
     const [profileResponse, repos] = await Promise.all([
-      fetch(`https://api.github.com/users/${USER}`),
+      window.githubConsent.fetch(`https://api.github.com/users/${USER}`),
       fetchAllRepos()
     ]);
     if (!profileResponse.ok) throw new Error(`GitHub API: ${profileResponse.status}`);

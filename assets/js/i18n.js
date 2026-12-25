@@ -47,5 +47,6 @@ window.i18n = {
       const original = link.getAttribute("href").split("#")[0].split("?")[0];
       link.setAttribute("href", `${original}${url.search}`);
     });
+    document.dispatchEvent(new Event("localechange"));
   }
 };

@@ -156,6 +156,35 @@
       footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 22px 0 35px; }
       .footer-inner { display: flex; justify-content: space-between; }
 
+      .api-consent {
+        position: fixed;
+        z-index: 30;
+        right: 18px;
+        bottom: 18px;
+        width: min(390px, calc(100% - 36px));
+        padding: 16px;
+        border: 1px solid rgba(85, 214, 190, 0.32);
+        border-radius: 13px;
+        background: rgba(8, 17, 31, 0.96);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
+        backdrop-filter: blur(18px);
+      }
+      .api-consent.collapsed { width: auto; max-width: calc(100% - 36px); padding: 10px 12px; }
+      .api-consent-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .api-consent-title { margin: 0; font-size: 14px; font-weight: 720; }
+      #apiConsentCollapse { border: 0; padding: 5px 0 5px 8px; color: var(--cyan); background: transparent; cursor: pointer; font-size: 12px; white-space: nowrap; }
+      .api-consent-description, .api-consent-status { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .api-consent-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+      .api-consent-switch { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; }
+      .api-consent-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+      .api-consent-slider { position: relative; width: 38px; height: 22px; flex: none; border-radius: 999px; background: #39475a; transition: background .18s ease; }
+      .api-consent-slider::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: white; transition: transform .18s ease; }
+      .api-consent-switch input:checked + .api-consent-slider { background: #168a78; }
+      .api-consent-switch input:checked + .api-consent-slider::after { transform: translateX(16px); }
+      .api-consent-switch input:focus-visible + .api-consent-slider { outline: 2px solid var(--blue); outline-offset: 3px; }
+      #apiConsentRevoke { border: 0; padding: 6px 0 6px 8px; color: var(--danger); background: transparent; cursor: pointer; font-size: 12px; }
+      #apiConsentRevoke[hidden] { display: none; }
+
       .language-switch {
         display: flex;
         align-items: center;
@@ -377,4 +406,5 @@
         .repo-grid.list .repo-card { display: flex; }
         .repo-grid.list .repo-actions { border: 0; border-top: 1px solid var(--line); padding: 13px 0 0; flex-direction: row; }
         .footer-inner { gap: 12px; flex-direction: column; }
+        .api-consent { right: 14px; bottom: 14px; width: calc(100% - 28px); }
       }

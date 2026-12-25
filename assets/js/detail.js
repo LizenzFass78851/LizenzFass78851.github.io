@@ -7,7 +7,7 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char =>
 );
 const formatNumber = value => new Intl.NumberFormat(lang === "de" ? "de-DE" : "en-US").format(value);
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+  const response = await window.githubConsent.fetch(url, { headers: { Accept: "application/vnd.github+json" } });
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
   return response.json();
 }

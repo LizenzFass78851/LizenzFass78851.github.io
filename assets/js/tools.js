@@ -41,9 +41,9 @@ function initTools() {
     loadPullRequest(input.value.trim());
   });
 
-  if (input.value) loadPullRequest(input.value);
+  if (input.value) loadPullRequest(input.value, true);
 
-  async function loadPullRequest(value) {
+  async function loadPullRequest(value, requireConsent = false) {
     const pr = parsePullRequest(value);
     if (!pr) {
       results.hidden = true;
@@ -62,15 +62,17 @@ function initTools() {
     results.hidden = true;
 
     try {
-      const prResponse = await fetch(apiBase, { headers: { Accept: "application/vnd.github+json" } });
+      const prResponse = await window.githubConsent.fetch(apiBase, {
+        headers: { Accept: "application/vnd.github+json" }
+      }, { requireConsent });
       if (!prResponse.ok) throw new Error(`${prResponse.status} ${prResponse.statusText}`);
 
       const data = await prResponse.json();
       const files = [];
       for (let page = 1; page <= 30; page++) {
-        const filesResponse = await fetch(`${apiBase}/files?per_page=100&page=${page}`, {
+        const filesResponse = await window.githubConsent.fetch(`${apiBase}/files?per_page=100&page=${page}`, {
           headers: { Accept: "application/vnd.github+json" }
-        });
+        }, { requireConsent });
         if (!filesResponse.ok) throw new Error(`${filesResponse.status} ${filesResponse.statusText}`);
         const batch = await filesResponse.json();
         files.push(...batch);

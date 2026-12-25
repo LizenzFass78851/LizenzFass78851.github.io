@@ -12,7 +12,7 @@ const languageColors = {
 };
 
 async function fetchJson(url) {
-  const response = await fetch(url);
+  const response = await window.githubConsent.fetch(url);
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
   return response.json();
 }

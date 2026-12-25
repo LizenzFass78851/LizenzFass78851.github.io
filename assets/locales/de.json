@@ -103,5 +103,15 @@
   "tools.downloadDiff": "Diff herunterladen",
   "tools.viewFile": "Datei anzeigen",
   "tools.rawFile": "Raw-Datei",
-  "tools.viewPatch": "Patch anzeigen"
+  "tools.viewPatch": "Patch anzeigen",
+  "consent.title": "GitHub API-Freigabe",
+  "consent.description": "Automatisch geladene GitHub-Daten werden erst nach deiner Freigabe angefragt. Die Freigabe gilt 30 Minuten und kann jederzeit widerrufen werden.",
+  "consent.enable": "GitHub API erlauben",
+  "consent.revoke": "Widerrufen",
+  "consent.active": "Freigabe aktiv bis {time}.",
+  "consent.inactive": "GitHub-Daten werden nicht automatisch geladen.",
+  "consent.storageError": "Speicherung nicht möglich; die Freigabe gilt nur auf dieser Seite.",
+  "consent.storageErrorInactive": "Speicherung nicht möglich. Bitte prüfe deine Browsereinstellungen.",
+  "consent.minimize": "Einklappen",
+  "consent.open": "Einstellungen öffnen"
 }

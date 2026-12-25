@@ -103,5 +103,15 @@
   "tools.downloadDiff": "Download diff",
   "tools.viewFile": "View file",
   "tools.rawFile": "Raw file",
-  "tools.viewPatch": "View patch"
+  "tools.viewPatch": "View patch",
+  "consent.title": "GitHub API access",
+  "consent.description": "Automatically loaded GitHub data is only requested after you allow it. Access lasts 30 minutes and can be revoked at any time.",
+  "consent.enable": "Allow GitHub API",
+  "consent.revoke": "Revoke",
+  "consent.active": "Access enabled until {time}.",
+  "consent.inactive": "GitHub data is not loaded automatically.",
+  "consent.storageError": "Could not save your choice; access applies only on this page.",
+  "consent.storageErrorInactive": "Could not save your choice. Check your browser settings.",
+  "consent.minimize": "Minimize",
+  "consent.open": "Open settings"
 }
