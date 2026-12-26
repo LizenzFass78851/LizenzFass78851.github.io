@@ -1,53 +1,52 @@
 # LizenzFass78851.github.io
 
-Static GitHub profile website with live repository data.
+A bilingual, static GitHub profile website that presents live public GitHub data for **LizenzFass78851**. It provides a searchable repository directory, profile statistics, language insights, workflow activity, repository details, and pull request analysis.
 
-> [!WARNING]
-> This website loads its content live through public GitHub APIs. During API outages,
-> maintenance, connectivity issues, or when an API rate limit is reached, repositories,
-> statistics, and subpages may be temporarily unavailable.
+**Website:** [lizenzfass78851.github.io](https://lizenzfass78851.github.io/)  
+**Languages:** German and English, with automatic browser-language detection and a manual language switch.
 
-## Pages
-
-- **German:** [`de/`](./de/)
-- **English:** [`en/`](./en/)
-- **Repository overview:** Repositories, language filters, search, and grid/list views
-- **Repository details:** License, languages, topics, branches, releases, contributors, stars, forks, and issues
-- **Language distribution:** Active public repositories grouped by primary language
-- **GitHub Actions:** Latest public workflow runs from active repositories
+> [!IMPORTANT]
+> The site is hosted as a static GitHub Pages website and retrieves public data from the GitHub API in the visitor's browser. GitHub API outages, network problems, or unauthenticated rate limits can temporarily affect data and page availability.
 
 ## Features
 
-- Automatic browser-language detection on the main page
-- Fork repositories are displayed
-- Archived repositories are filtered out
-- Live public repository, profile, and gist data
-- GitHub API data loads after explicit consent, stored for 30 minutes and revocable at any time
-- Stars, forks, and open issues
-- Search and language filters
-- GitHub links for repositories, gists, and Actions
+- **Profile overview:** Live public profile information, repository count, total stars and forks, and public gist count.
+- **Repository explorer:** Browse public repositories with search, primary-language filters, and grid or list views.
+- **Repository details:** Inspect repository descriptions, license, topics, languages, branches, releases, contributors, stars, forks, and open issues.
+- **Language statistics:** Explore active public repositories grouped by their primary programming language.
+- **GitHub Actions:** View the latest public workflow runs from active repositories.
+- **Pull request tools:** Analyse a pull request, review its changed-file list, and open patches, diffs, and file downloads.
+- **Gists and GitHub links:** Navigate directly to public gists, repositories, and workflow runs.
+- **Responsive interface:** Shared styling for desktop and mobile layouts.
 
-## File structure
+## Privacy and API access
 
-- `index.html` detects the browser language and redirects to German or English
-- `pages/languages.html`, `pages/actions.html`, `pages/repository.html`, and `pages/tools.html` contain the secondary pages
-- `pages/tools.html` provides pull request analysis, changed-file views, patch links, diffs, and downloads
-- `assets/css/` contains the shared responsive styling
-- `assets/js/` contains the shared page scripts
-- `assets/images/` contains the favicons
-- `assets/locales/` contains the German and English translations
+- GitHub API requests start only after the visitor gives explicit consent.
+- The consent choice is stored for 30 minutes and can be revoked at any time.
+- The website uses public GitHub API data; it does not provide access to private repositories or other private account information.
+- Unauthenticated GitHub API requests are subject to rate limits. If a limit is reached, some live content may not load until requests are available again.
 
-## Data sources
+## Pages and navigation
 
-The website uses public GitHub REST API endpoints for user, repository, language,
-branch, release, contributor, and Actions data. Automatic API requests start only
-after consent; the choice is stored for 30 minutes and can be revoked at any time.
+The website includes a profile and repository overview, language statistics, recent GitHub Actions activity, individual repository details, and pull request analysis tools. German and English content is available through the site's language selection and browser-language handling.
 
-Unauthenticated requests are subject to GitHub API rate limits. Private data,
-repository traffic, and clone statistics are not available on GitHub Pages without authentication.
+Page URLs and language entry points are intentionally not listed here so this documentation remains valid when the site's routing or directory structure changes.
+
+## Project structure
+
+- `pages/` — Secondary website pages and views.
+- `assets/css/` — Shared responsive styles.
+- `assets/js/` — Page logic, GitHub API access, consent handling, statistics, and translations.
+- `assets/locales/` — German and English translation files.
+- `assets/images/` — Favicons and other image assets.
+- `LICENSE` — MIT license for the website source code.
+
+## Data sources and limitations
+
+The site uses public GitHub REST API endpoints for profile, repository, language, branch, release, contributor, gist, issue, pull request, and Actions data. Data is loaded client-side after consent.
+
+Private repository data, repository traffic, and clone statistics are not available through this public, unauthenticated GitHub Pages setup. Availability and freshness depend on GitHub's API and its rate limits.
 
 ## License
 
-The website source code is licensed under the [MIT License](./LICENSE).
-GitHub data, repository content, and third-party assets remain subject to their respective
-licenses and terms.
+The website source code is licensed under the [MIT License](./LICENSE). GitHub data, repository content, and third-party assets remain subject to their respective licenses and terms.
